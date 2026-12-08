@@ -1,90 +1,98 @@
-# Granular AI tagging of user generated content
-This is an accompanying document for the (Generative AI disclosure policy for user content)[USER_CONTENT_AI_POLICY.md], describing how to use the detailed tagging options of `AI_GeneratedContent` component.
+# ユーザー生成コンテンツにおける詳細なAIタグ付け
 
-As stated in the policy, detailed tagging is **FULLY OPTIONAL** and not required to comply with the policy. However when in use, must fully cover the actual usage.
+本ドキュメントは、[ユーザーコンテンツに関する生成AI開示ポリシー](USER_CONTENT_AI_POLICY.md)の補足文書です。`AI_GeneratedContent`コンポーネントの詳細なタグ付けオプションの使い方を説明します。
 
-However providing detailed information has a number of benefits:
-- Content will be visible to more users
-- More content will be considered for featuring
-- Users will be able to better understand how the technology was actually used
+AIポリシーに記載のとおり、詳細なタグ付けは**完全に任意**であり、AIポリシーの遵守に必須ではありません。ただし、使用する場合は、実際の使用状況を漏れなく正確に反映する必要があります。
 
-## What happens without granular tagging?
-When any granular tagging information is missing, user content filters will assume highest level of usage for given aspect of the content and filter it.
+詳細な情報を記載しておくと、次のような利点があります。
+- より多くのユーザーにコンテンツが表示されるようになります。
+- 「注目」掲載の対象として検討されやすくなります。
+- 生成AI技術が実際にどう使われたのかを、他のユーザーがより理解しやすくなります。
 
-Default `AI_GeneratedContent` component applies generic AI tag, which will **always be filtered** when user has filtering enabled. 
+## 詳細なタグ付けを行わない場合
+詳細なタグ付け情報が未設定の項目がある場合、ユーザーコンテンツフィルターはその項目を最も高い使用レベルと見なし、フィルターで非表示にします。
 
-Additional detail can let the content through user's filters if they indicates that they are fine with given level of usage.
+デフォルト設定の`AI_GeneratedContent`コンポーネントは一般的なAIタグを適用するため、ユーザーがフィルターを有効にしている場合、コンテンツは**常にフィルターで非表示になります**。
 
-### Hierarchy percetange
-Easiest way to provide more detail about usage is to indicate how much of the content's hierarchy is affected by use of generative AI. You do not need to calculate this value manually - it will be done automatically when the item/world is saved.
+追加の詳細情報を記載することで、その使用レベルを許容する設定にしているユーザーのフィルターを通過し、コンテンツが表示されるようになります。
 
-To allow this percentage to be calculated, following criteria must apply:
-- Switch `TagScope` value from `Global` to `ChildHierarchy`
-- Ensure the tag is present **on the roots** of all affected hierarchy
-    - In other words, all content made with generative AI must always be **under** `AI_GeneratedContent` component with this scope
-    - You can place as many `AI_GeneratedContent` components in the hierarchy - the better the AI content is separated, the more accurate the calculated percentage can be
-    - This excludes any Resonite-managed hierarchies that you don't have control over
-- There are no instances of `AI_GeneratedContent` with `TagScope` set to `Global` in the saved hierarchy
+### スロット割合
+使用状況を詳しく伝える最も簡単な方法は、コンテンツのスロットのうち生成AIの影響を受けている割合を示すことです。この値を手動で計算する必要はなく、アイテムやワールドを保存する際に自動で算出されます。
 
-**RECOMMENDATION:** In practice, whenever you make an item with use of generative AI, we recommend putting the tag on its root for simplicity.
+この割合が正しく算出されるようにするには、以下の条件を満たす必要があります。
+- `TagScope`の値を`Global`から`ChildHierarchy`へ切り替えること
+- 生成AIの影響を受けるすべての対象スロットの**ルート（最上位）**にタグが配置されていること
+    - 言い換えると、生成AIを使って制作されたコンテンツはすべて、このスコープを設定した`AI_GeneratedContent`コンポーネントの**配下**に収める必要があります。
+    - コンテンツ内には`AI_GeneratedContent`コンポーネントをいくつでも配置できます。AI関連コンテンツをきれいに分離して配置するほど、算出される割合の精度が高まります。
+    - ユーザーが制御できないResonite管理下のスロットは、この対象から除外されます。
+- 保存対象のスロット内に、`TagScope`が`Global`に設定された`AI_GeneratedContent`コンポーネントが一つも存在しないこと
 
-When saving content (items or worlds), Resonite will calculate number of slots under `AI_GeneratedContent` component and outside to compute the final ratio. Slots with no components present on them are ignored for this purpose.
+**推奨：** 実際の制作では、管理をシンプルにするため、生成AIを使ってアイテムを作る際にルートへタグを配置しておくことをおすすめします。
 
-The goal of this filter is to understand roughly how much content is made with generative AI. E.g. a world made mostly without generative AI with only few objects will show that only small percentage of the hierarchy is tagged, removing ambiguity on the level of use. We understand that meaning of exact % will vary on the content itself, so we will leave it to each user to set their own limits based on the content they want to experience.
+コンテンツを保存する際、Resoniteは`AI_GeneratedContent`コンポーネント配下のスロット数とそれ以外のスロット数を集計し、最終的な割合を算出します。なお、コンポーネントが一つも付与されていないスロットはこの集計から除外されます。
 
-When filtering content, this aspect takes highest precedence and will allow content through if it's below the percentage set by user, even if it would not pass other filters.
+このフィルターの目的は、コンテンツ全体のうちおおよそどの程度が生成AIで制作されているかを把握できるようにすることです。例えば、大半は生成AIを使わずに制作し、一部のオブジェクトにのみAIを使用したワールドであれば、タグ付けされているのはスロットのごく一部であることが示され、どの程度AIが使われているかの曖昧さを解消できます。具体的なパーセンテージの意味合いはコンテンツの内容によって異なることも踏まえ、体験したいコンテンツに応じて各ユーザーが自身で上限を設定できるようにしています。
 
-Importantly, this filter also works even if **no other detailed information is provided**, making this the easiest way to provide fine grained filtering.
+コンテンツのフィルター処理では、この項目が最優先で評価されます。他のフィルター条件を満たさない場合でも、ユーザーが設定した割合を下回っていればコンテンツはフィルターを通過します。
 
-#### Ensuring correct hierarchy tagging
-When your content uses scoped AI tag as described above, it's important that **no AI generated content exists outside of the tagged hierarchies**.
+さらに、このフィルターは**他の詳細情報が一切入力されていなくても機能する**ため、きめ細かなフィルター対応を行う上で最も手軽な方法です。
 
-If we receive a report of AI generated content outside of tagged hierarchy, we may ask you to correct the tagging.
+#### スロットの正確なタグ付け
+上記のようにスコープを指定したAIタグを使用する場合は、**タグ付けされたスロットの外部に生成AIコンテンツが一切存在しないこと**が重要です。
 
-### Detailed AI usage
-Next step in providing detailed information is to add details on the specific usage of generative AI. This is also fully optional, regardless of whether hierarchy percentage tagging was used or not.
+タグ付けされたスロットの外部に生成AIコンテンツがあるとの報告を受けた際は、タグ付けの修正をお願いすることがあります。
 
-During filtering, this information can let content through a filter, even if it would not pass hierarchy percentage filter.
+### AI使用状況の詳細設定
+より詳細な情報を提供するための次のステップとして、生成AIの具体的な使用内容を追加できます。スロット割合によるタグ付けを使用しているかどうかにかかわらず、こちらも完全に任意です。
 
-To provide detailed AI usage, do following:
-- On the `AI_GeneratedContent` add a new entry to `UsageDetails` list
-- (Optional) Fill out `ToolName` with the name of the tool(s) / model(s) used or other information you find relevant
-- (Optional) Fill out `Description` with verbal description on how the technology was used
-- Correctly indicate usage for the specific use:
-     - `Translation` - check if generative AI was used for translation
-     - `LiveInteraction` - check if your content interfaces with generative AI functionality
-     - Indicate highest level of usage (see below) depending on the type of content:
-        - `TextUsage` - user readable text, **NOT** including translation
-        - `ImageUsage` - image assets, textures, sprites
-        - `AudioUsage` - audio assets such as sound effects, ambiance or music, **EXCLUDING** audio tracks in video assets
-        - `VideoUsage` - video assets (with or without audio track)
-        - `ModelUsage` - 3D models, points clouds, gaussian splats and other analogous model assets
-        - `SceneUsage` - Object / Scene hierarchy & structure, **EXCLUDING** usage necessary to simply represent other types e.g. asset providers and ProtoFlux
-        - `CodeUsage` - generated code, such as ProtoFlux, WASM and so on
+フィルター処理の際、スロット割合フィルターを通過できないコンテンツでも、この詳細情報があればフィルターを通過できることがあります。
 
-You can add multiple instances of `UsageDetails` if you wish to separate the usage per each tool used. However a single entry with aggregate information is also acceptable.
+AI使用状況の詳細を設定するには、以下の手順を行ってください。
+- `AI_GeneratedContent`コンポーネントの`UsageDetails`リストに新しい項目を追加してください。
+- （任意）`ToolName`に、使用したツール名やモデル名、その他関連する情報を入力してください。
+- （任意）`Description`に、生成AI技術をどのように使用したかの説明を入力してください。
+- 具体的な用途ごとに、使用状況を正確に設定してください。
+    - `Translation`：翻訳に生成AIを使用した場合はチェックを入れてください。
+    - `LiveInteraction`：コンテンツが生成AI機能と連携・やり取りする場合はチェックを入れてください。
+    - コンテンツの種類に応じて、最も高い使用レベル（後述）を指定してください。
+        - `TextUsage`：ユーザーが読めるテキスト（翻訳は**含みません**）
+        - `ImageUsage`：画像アセット、テクスチャ、スプライト
+        - `AudioUsage`：効果音、環境音、音楽などの音声アセット（動画アセット内の音声トラックは**除外します**）
+        - `VideoUsage`：動画アセット（音声トラックの有無は問いません）
+        - `ModelUsage`：3Dモデル、ポイントクラウド、ガウシアンスプラット、その他これに類するモデルアセット
+        - `SceneUsage`：オブジェクト／シーンの階層および構造（Asset ProviderやProtoFluxなど、他種別のアセットを表現するためだけに必要となる構造は**除外します**）
+        - `CodeUsage`：AIで生成されたコード（ProtoFluxやWASMなど）
 
-#### Highest level of usage
-Indicating content usage is done in several levels, depending on how generative AI was used. These are defined as follows, in increasing level of use:
+ツールごとに使用状況を分けて記載したい場合は、`UsageDetails`の項目を複数追加できます。ただし、すべての情報を1つの項目にまとめて記載しても問題ありません。
 
-- **None** - No generative AI functionality was used for the content
-- **Concepts** - sketches, concepts, or other materials were used as a basis for the content, but the final content itself was human made
-- **Modifications** - when pre-existing human made content was partially modified with AI
-- **Generation** - when the entire content is fully generated by AI
+#### 最も高い使用レベル
+コンテンツの使用状況は、生成AIの使われ方に応じて複数のレベルで指定します。使用度合いの低い順に、以下のとおり定義されています。
 
-While tagging, you need to indicate the highest level usage for any final piece of content present.
+- **None**：コンテンツに生成AI機能が一切使用されていない場合
+- **Concepts**：スケッチ、コンセプト案、その他の資料を制作のベースとして使用したものの、最終的なコンテンツ自体は人によって制作された場合
+- **Modifications**：人が制作した既存のコンテンツをAIで部分的に改変した場合
+- **Generation**：コンテンツ全体がAIによって完全に生成された場合
 
-For example:
-- If all image assets were made by you based on sketches generated by AI, highest usage level is `Concepts`
-- If you used AI to partially modify some of the image assets you made, highest usage level is `Modifications`
-- If you prompted AI to generate some of the image assets, the highest level is `Generation`
-    - It does not matter what form the prompt was - whether it was text or other image assets
-    - It does not matter if you modify the assets afterwards, as long as parts of the generated image remain
+タグ付けを行う際は、最終的なコンテンツに含まれる要素のうち、最も高い使用レベルを指定する必要があります。
 
-When filtering, users indicate which level of usage they want to allow through the filter.
+例：
+- すべての画像を、AIが生成したスケッチをもとに自身で制作した場合、最も高い使用レベルは`Concepts`です。
+- 自身で制作した画像のうち一部をAIで部分的に改変した場合、最も高い使用レベルは`Modifications`です。
+- 画像のうち一部をAIへのプロンプトで生成した場合、最も高い使用レベルは`Generation`です。
+    - AIへのプロンプトの形式（テキストか、他の画像かなど）は問いません。
+    - 生成された画像の一部が残っている限り、後から自身で修正を加えても同様です。
 
-E.g. users with filter `ImageUsage`set to `Modifications`, will see content tagged with `None`, `Contepts` and `Modifications`, but not `Generation`.
+フィルターを設定する際、ユーザーはどの使用レベルまで通過を許可するかを選びます。
 
-In order to pass through the filter, all types of content must pass.
+例：フィルターの`ImageUsage`を`Modifications`に設定しているユーザーには、`None`、`Concepts`、`Modifications`のタグが付いたコンテンツが表示されますが、`Generation`のタグが付いたコンテンツは表示されません。
 
-E.g. users with filter `AudioUsage` set to `Generation` and `ImageUsage` set to `Modifications`, will **NOT** see content that has both `AudioUsage` and `ImageUsage` indicated as `Generation.
+コンテンツがフィルターを通過するには、含まれるすべての種別が条件を満たす必要があります。
+
+例：フィルターの`AudioUsage`を`Generation`に、`ImageUsage`を`Modifications`に設定しているユーザーには、`AudioUsage`と`ImageUsage`の両方が`Generation`と指定されているコンテンツは**表示されません**。
+
+---
+Translation: Decoy
+
+Tools used: 
+- 英辞郎 on the WEB by ALC Press Inc. (https://eow.alc.co.jp/)
+- Google Translate Classic (https://translate.google.com)
