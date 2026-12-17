@@ -203,4 +203,4 @@ We may send the user a warning, detailing this behavior.
 
 If user continues this behavior despite the warning, we may temporarily restrict ability to publish content in public world list (and upcoming Workshop) for 30 days, escalating with further incidents.
 
-Appeals can be made at moderation.resonite.com
+Appeals can be made at [moderation.resonite.com](https://moderation.resonite.com)
