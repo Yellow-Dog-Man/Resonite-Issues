@@ -1,4 +1,4 @@
-# LLM Usage Policy
+# Code Contributor LLM Usage Policy
 This is a moderation policy for how LLMs are used in all `Yellow-Dog-Man` public repositories. This policy applies to both official Yellow Dog Man Studio s.r.o. contributors and staff members, as well as any 3rd party community contributors.
 
 The policy also applies to `Yellow-Dog-Man` private repositories with additional restrictions covered by [internal team AI policy](GENERATIVE-AI.md).
