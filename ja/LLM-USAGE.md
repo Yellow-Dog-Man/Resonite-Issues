@@ -1,245 +1,206 @@
-# LLM Usage Policy
-This is a moderation policy for how LLMs are used in all `Yellow-Dog-Man` public repositories. This policy applies to both official Yellow Dog Man Studio s.r.o. contributors and staff members, as well as any 3rd party community contributors.
+# LLM使用ポリシー
 
-The policy also applies to `Yellow-Dog-Man` private repositories with additional restrictions covered by [internal team AI policy](GENERATIVE-AI.md).
+本ポリシーは、`Yellow-Dog-Man`のすべての公開リポジトリにおけるLLMの使用ルールを定めたモデレーションポリシーです。Yellow Dog Man Studios s.r.o.（以下「当社」）の公式貢献者やスタッフだけでなく、コミュニティの第三者貢献者にも適用されます。
 
-This policy does **NOT** apply to any content published on the Resonite platform itself, which is covered by a [separate policy](USER_CONTENT_AI_POLICY.md).
+`Yellow-Dog-Man`の非公開リポジトリにも本ポリシーが適用され、さらに[社内チーム向けAIポリシー](GENERATIVE-AI.md)による制限が加わります。
 
-For additional information about the policy itself, including exact scope, see [the appendix](#appendix).
+なお、Resoniteプラットフォーム自体に公開されるコンテンツには本ポリシーは**適用されません**。こちらは[別のポリシー](USER_CONTENT_AI_POLICY.md)の対象です。
 
-This policy has been adapted from the [Rust language LLM policy](https://forge.rust-lang.org/policies/llm-usage.html), available under MIT license and is under the same license.
+厳密な適用範囲をはじめとする本ポリシー自体の詳細は、[付録](#付録)を参照してください。
 
-### Why we chose to adopt Rust policy as basis
-At the time of adoption, we are a small team and navigating this space if both difficult and time consuming. With the increase of open source components of Resonite and the number of community contributors with different stances on use of AI, we require a clear and comprehensive policy to address use of LLMs by some contributors.
+本ポリシーは、MIT licenseで公開されている[Rust言語のLLMポリシー](https://forge.rust-lang.org/policies/llm-usage.html)を基に改変したもので、同じライセンスで提供します。
 
-The Rust language policy is comprehensive, well written, tested by a large community of developers and has sufficient level of caution that we want for our open source components, while not requiring significant amount of time investment from our end to enforce this policy.
+### Rustのポリシーを基盤として採用した理由
+本ポリシーの採用時点で当社は小規模なチームであり、この領域に独自で対応するのは難しく、多くの時間もかかります。Resoniteのオープンソースコンポーネントが増え、AI利用に対してさまざまな立場を持つコミュニティ貢献者も増えていることから、一部貢献者によるLLMの使用に対処するための明確かつ包括的なポリシーが必要になっています。
 
-It also ensures that we do not introduce any substantial AI generated code (apart from trivial auto-completion) into the Resonite project.
+Rust言語のポリシーは包括的でよく書かれており、大規模な開発者コミュニティで検証されており、当社のオープンソースコンポーネントに求める十分な慎重さがあります。そのうえ、当社が運用に多大な時間を割く必要もありません。
 
-### Changes from original Rust policy
-Below are the major changes made to this policy for our usage:
+また、基本的なコード補完（軽微な自動補完）を除き、まとまった量のAI生成コードがResoniteプロジェクトに組み込まれるのを防ぐこともできます。
 
-- Changed wording to cover `Yellow-Dog-Man` public repositories
-- Removed/changed Rust specific references
-- Removed sections relating to other Rust policies
-- Removed Experimentation section
-     - We do not have bandwidth to review and evaluate experimental PR's produced by LLMs, we leave this to the Rust language repository
-     - It is also unecessary for our use, as experimentation does not require creation of PRs against our repositories
-     - If you wish to experiment, please do so on your personal forks. Any PR's against this organization must follow this policy
+### 元のRustポリシーからの変更点
+当社の運用に合わせて本ポリシーに加えた主な変更点は以下のとおりです。
 
-## Overview
+- `Yellow-Dog-Man`の公開リポジトリを対象とするよう文言を変更しました。
+- Rust固有の記述を削除または変更しました。
+- 他のRust関連ポリシーに関するセクションを削除しました。
+- 「Experimentation（実験的利用）」セクションを削除しました。
+    - LLMが作成した実験的なPRをレビューして評価する十分なリソースが当社にはありません。
+    - また、実験のために当社のリポジトリへPRを作成する必要はないため、当社には不要と判断しました。
+    - 実験したい場合は、個人のフォーク上で行ってください。`Yellow-Dog-Man`のOrganizationへのPRはすべて、本ポリシーに従う必要があります。
 
-Using LLMs while working on any repositories under the `Yellow-Dog-Man` organization is conditionally allowed, when done with care.
-LLMs are not a substitute for thought,
-and we do not allow them to be used in ways that risk losing our shared social and technical understanding of the project,
-nor in ways that hurt our goals of creating a strong community.
+## 概要
+`Yellow-Dog-Man` Organization配下の各リポジトリで作業する際、注意を払って使うのであれば、LLMの利用を条件付きで許可しています。LLMは人の思考の代わりにはなりません。プロジェクトに対する社会面や技術面での共通理解を損なうおそれのある使い方や、強いコミュニティを築くという当社の目標を妨げる使い方は認めていません。
 
-We are aware that many clauses in this policy are unenforceable.
-Our goal is *not* to catch every violation (see [It's not your job to play detective](#its-not-your-job-to-play-detective), below).
-Instead, our goal is to remove plausible deniability: to force a choice between following the policy and intentionally violating it.
-See [Money laundering and AML compliance](https://www.bitsaboutmoney.com/archive/money-laundering-and-aml-compliance/) for more background about the motivation.
+本ポリシーの多くの条項が厳密には強制できないことは、当社も承知しています。当社の目的は、すべての違反を摘発することでは*ありません*（後述の「[警察役を務める必要はありません](#警察役を務める必要はありません)」を参照してください）。むしろ、「知らなかった」「意図しなかった」といったもっともらしい言い逃れの余地をなくし、ポリシーを守るか意図的に破るかの選択を迫ることが目的です。この背景にある考え方については、[Money laundering and AML compliance](https://www.bitsaboutmoney.com/archive/money-laundering-and-aml-compliance/)を参照してください。
 
-The policy's guidelines are roughly as follows:
+本ポリシーの基本指針は、概ね以下のとおりです。
 
-> It's fine to use LLMs to answer questions, analyze, distill, refine, check, suggest, review. But not to **create**.
+> 質問への回答、分析、要約、推敲、確認、提案、レビューのためにLLMを使うことは問題ありません。ただし、**作成**には使えません。
 
-> LLMs work best when used as a tool to write *better*, not *faster*.
+> LLMは、*より速く*書くためではなく、*より良く*書くためのツールとして活用したときに最も効果を発揮します。
 
-### Moderation vs guidance
+### モデレーションポリシーとガイダンスの違い
+ここには、当社のモデレーションポリシーのみを記載しています。
 
-This document only contains our moderation policy.
+## ルール
+### 凡例
+- ✅ 許可
+- ❌ 禁止
+- ⚠️ 条件付き許可。LLMを使用したことの開示が必須です。
+- ℹ️ ポリシーの補足説明を示します。これらの項目も拘束力を持つ正式なルールです。
+- 🔨 この条項への違反は、行動規範（Code of Conduct）違反として扱われます。
 
-## Rules
-### Legend
-- ✅ Allowed.
-- ❌ Banned.
-- ⚠️ Allowed with caveats. Must disclose that an LLM was used.
-- ℹ️ Adds additional detail to the policy. These bullets are normative.
-- 🔨 Violating this clause counts as a violation of the Code of Conduct.
+### 要約
+- ✅ 許可：私的利用。
+- ❌ 禁止：LLMによって作成されたコメント、ドキュメント、または診断メッセージ。人の判断をLLMの判断で代替すること。貢献にあたりLLMの使用を他者に義務付けること。
+- ⚠️ 条件付き許可：軽微な変更、機械翻訳、LLMによるレビューおよびレビューボット。
+- 🔨 モデレーション上のペナルティ対象：虚偽の申告。
 
-### Summary
-- ✅ Allowed: Private use.
-- ❌ Banned: LLM-created comments, docs, or diagnostics. Replacing human judgement with LLM judgement. Requiring people to use an LLM to contribute.
-- ⚠️ Conditionally allowed: Trivial changes, machine translation, LLM reviews and review bots
-- 🔨 Carries a moderation penalty: Lying.
+### すべてのケースを網羅するものではありません
+本ポリシーは、すべてのケースを網羅することを目的としていません。このリストに記載のないLLMの利用方法を検討している場合は、メンテナーや他のメンバーに相談のうえ、以下の概要の趣旨に沿って判断してください。
+- ✅ 個人的な用途でLLMを使う場合は、おおむね許可されます。
+- ❌ 求められていないのにLLMの出力を他者に見せることは、おおむね禁止されます。
+- ⚠️ LLMの出力に基づき他者に影響を与える判断を行う場合は、開示が必要です。
 
-### Non-exhaustive policy
+### ✅ 許可される利用
+以下は許可されています。
+- 利用者本人しか見ない環境での非公開のLLM利用。例：
+    - 既存のコードベースについてLLMに質問すること。
+    - IssueやPRのコメントをLLMに要約させること。
+        - ℹ️ 要約内容を公開の場へ転載することは許可されません。あくまで個人的な利用に限られます。
+    - 自身のコードや文章を非公開でLLMにレビューさせること。
+        - ℹ️ これはLLMによる公開コメントには適用されません。後述の⚠️にある「レビューボット」を参照してください。
+    - 個人的な用途のために、LLMで開発ツールを作成すること。
+    - Issueの解決案をLLMに生成させてそこから学び、自分の表現で一から書くこと。
 
-This policy does not aim to be exhaustive.
-If you have a use of LLMs in mind that isn't on this list, talk to people about it, and judge it in the spirit of this overview:
-- Using an LLM for your own personal use is likely allowed ✅
-- Showing LLM output to another human without solicitation is likely banned ❌
-- Making a decision that affects others based on LLM output requires disclosure ⚠️
+### ❌ 禁止される利用
+以下は禁止されています。
+- もともとLLMが作成したコメントを、個人のユーザーアカウントから投稿すること。
+    - ℹ️ これはIssueの本文やPRの説明文にも適用されます。
+    - ℹ️ これは、もともとLLMが作成または台本を書いた音声や動画のコンテンツにも適用されます。
+    - ℹ️ LLMの出力であることを明示して引用する場合は例外であり、投稿して構いません。ただし、引用部分を除いても投稿内容が単体で成立している必要があり、自身の言葉の代わりとして使うことはできません。
+    - ℹ️ 後述の⚠️にある「機械翻訳」も併せて参照してください。
+    - ℹ️ 後述の付録にある「適用範囲」も併せて参照してください。
+- もともとLLMが作成したドキュメント。
+    - ℹ️ これには、ドキュメントコメント、安全性コメント（SAFETYコメント）、または複数段落にわたる通常のソースコメントなど、軽微とは言えないソースコード上のコメントも含まれます。
+    - ℹ️ これにはコンパイラの診断メッセージも含まれます。診断メッセージ周辺の*ロジック*の補助には条件付きでLLMを利用できます（後述の「Experiment: LLM-created code changes」を参照してください）。ただし、メッセージ文面自体の作成にLLMを使用してはなりません。
+    - ℹ️ これには軽微な変更は含まれません（後述の⚠️を参照してください）。
+- 実行にあたり貢献者がLLMを使うことを前提とするルールや手順。
+    - 例えば、テストの格納場所を`AGENTS.md`に*のみ*記載するといったことは認められません。ドキュメントは第一に人向けに執筆される必要があり、LLM向けドキュメントはその要約にとどめ、新たな詳細情報を追加してはなりません。
+- LLMのレビュー結果を、変更のマージや却下の十分条件として扱うこと。LLMレビューを有効にする場合でも、**必ず**助言（参考情報）のみにとどめる必要があります。チームとして「レビューなしでマージ可能とする方針」や「1名以上の人によるレビューを必須とする方針」は定められますが、「LLMレビューを人のレビューの代わりにする方針」は認められません。
+    - ℹ️ 後述の⚠️にある「レビューボット」を参照してください。
+    - ℹ️ LLMによるレビューはセルフレビューの代替にはなりません。作成者には、投稿前および各変更後に自身でコードをレビューすることが求められます。
 
-### ✅ Allowed
-The following are allowed.
-- Any use of an LLM where you are the only one who sees the output. For example:
-  - Asking an LLM questions about an existing codebase.
-  - Asking an LLM to summarize comments on an issue or PR.
-      - ℹ️ This does not allow reposting the summary publicly. This only includes your own personal use.
-  - Asking an LLM to privately review your code or prose.
-      - ℹ️ This does not apply to public comments by the LLM. See "review bots" under ⚠️ below.
-  - Writing dev-tools for your own personal use using an LLM.
-  - Using an LLM to generate possible solutions to an issue, learning from them, and then writing something from scratch in your own style.
+### ⚠️ 条件付き許可
+これらの利用は、以下のルールに従い個別に許可されます。新規の貢献者はまだレビュアーとの信頼関係が築けていないため、既存の貢献者よりも厳しく確認されることを想定してください。
 
-### ❌ Banned
-The following are banned.
-- Comments that are originally created by an LLM posted from a personal user account.
-    - ℹ️ This also applies to issue bodies and PR descriptions.
-    - ℹ️ This also applies to voice/video content originally created or scripted by an LLM.
-    - ℹ️ This does not apply if the LLM content is clearly quoted and marked; you can post that.
-         However, the content of the comment must stand on its own even without the LLM content; it's not a substitute for your own words.
-    - ℹ️ See also "machine-translation" in ⚠️ below.
-    - ℹ️ See also "Scope" in the appendix below.
-- Documentation that is originally created by an LLM.
-    - ℹ️ This includes non-trivial source comments, such as doc-comments, safety comments, or multiple paragraphs of non-doc-comments.
-    - ℹ️ This includes compiler diagnostics.
-         LLMs are conditionally allowed to assist with the *logic* surrounding a diagnostic (see "Experiment: LLM-created code changes" below),
-         but they must not be used to create the message itself.
-    - ℹ️ This does not include "trivial" changes (see ⚠️ below).
-- Policies or processes that are written such that an LLM is required to execute them.
-    - For example, you must not *only* document where tests live with an `AGENTS.md`.
-      Documentation must be authored for humans primarily, and LLM documentation may only summarize it, not add new detail.
-- Treating an LLM review as a sufficient condition to merge or reject a change.
-  LLM reviews, if enabled, **must** be advisory-only.
-  Teams can have a policy that code can be merged without review, and they can have a policy that code must be reviewed by at least one person,
-  but they may not have a policy that an LLM review substitutes for a human review.
-    - ℹ️ See "review bots" in ⚠️ below.
-    - ℹ️ An LLM review does not substitute for self-review. Authors are expected to review their own code before posting and after each change.
+「⚠️ 条件付き許可」に該当する場合は、LLMを使用したことを**必ず**開示する必要があります。
 
-### ⚠️ Allowed with caveats
-These uses are allowed on a case-by-case basis, under the rules below.
-If you are a new contributor, you should expect to be scrutinized more heavily than existing contributors,
-since you haven't yet established trust with your reviewers.
+- 母語からの機械翻訳（Google翻訳など）を使用し、原文を併記せずに投稿することは許可されていますが、推奨されません。原文がないと、本来は存在しなかった誤解を新たに生じさせるおそれがあり、その言語がわかる他のメンバーがより正確な翻訳を補うこともできなくなるためです。
+    - ℹ️ 原文と翻訳文を併記して投稿することは常に問題ありませんが、その場合でも機械翻訳を使用したことを必ず開示する必要があります。
+- コードや文章の軽微な変更。
+    - ℹ️ 他の書き方が存在しない変更、または他の書き方をしてもほぼ同一になる変更は「軽微」と見なされます。例えば、以下はいずれも軽微な変更に該当します。
+        - 誤字脱字の修正
+        - Markdownリンクの記述や修正
+        - 類義語への置き換え
+        - インターフェース実装に伴う型シグネチャの記述
+    - 本ポリシーの着想のもととなった概念の背景については、[創作性の閾値（threshold of originality）](https://fsfe.org/news/2025/news-20250515-01.en.html)およびAPI宣言の複製をフェアユースと認めた[Google対Oracle訴訟判決](https://en.wikipedia.org/wiki/Google_LLC_v._Oracle_America,_Inc.)を参照してください。
+- 自身でバグを直接検証することを条件とした、バグ発見のためのLLM利用。
+    - ℹ️ これには、マージ前のコードの問題点を見つけるためにレビュアーがLLMを使用する場合も含まれます。
+    - ℹ️ 上述の❌にある「もともとLLMが作成したコメントを、個人のユーザーアカウントから投稿すること」も併せて参照してください。
+- PRに対する「レビューボット」としてのLLM利用。
+    - ℹ️ メンテナーの承認を得ずに投稿するレビューボットはBANされます。この承認は初回のみ必要で、メンテナーがレビューごとに承認する必要はありません。
+    - ℹ️ レビューボットには、LLMであることが明確に識別できる専用のGitHubアカウントを**必ず**別途用意する必要があります。ボットの分析に対する自身の解釈を添えて明確に引用する場合を除き、個人アカウントからLLMのレビュー内容をそのまま投稿すること（またはツールに自動投稿させること）は**禁止されています**。
+    - ℹ️ レビューボット用アカウントは、GitHub標準のユーザーブロック機能によって各ユーザーが個別にブロックできる必要があります。（一部のGitHub Appアカウントはブロックできないため注意してください。）
+    - ℹ️ LLMによるコメントはマージを**ブロックする扱いにしてはなりません**。対応を求めるコメントについては、必ず人のレビュアーが明示する必要があります。
+        - 言い換えると、PRのマージをブロックする前に、レビュアーがそのLLMコメントを自身の指摘として明示的に採用する必要があります。レビュアーはLLMコメントの分析に自ら責任を負い、LLMコメントをCIエラーと同じように扱うことはできません。
+    - ℹ️ これはレビュー目的でのLLMの私的利用には適用されません。上述の✅を参照してください。
 
-All uses under "⚠️ Allowed with caveats" **must** disclose that an LLM was used.
+## 付録
+### 適用範囲
+本ポリシーは、`Yellow-Dog-Man` Organization配下のすべての公開リポジトリ（一覧：https://github.com/Yellow-Dog-Man ）に適用され、公式スタッフとすべての第三者貢献者が対象です。
 
-- Using machine-translation (e.g. Google Translate) from your native language without posting your original message is allowed but discouraged.
-  Doing so can introduce new miscommunications that weren't there originally, and prevents someone who speaks the language from providing a better translation.
-    - ℹ️ Posting both your original message and the translated version is always ok, but you must still disclose that machine-translation was used.
-- "Trivial" code or prose changes.
-    - ℹ️ Changes are trivial if there is no other way to write them, or the other ways to write them are nearly identical. For example, the following are all trivial:
-        - Typo fixes
-        - Markdown links
-        - Changing a word to a synonym
-        - Type signatures for a interface implementation
-    - For more background about concepts that inspired this policy, see
-      [threshold of originality](https://fsfe.org/news/2025/news-20250515-01.en.html)
-      and [the Google v Oracle ruling](https://en.wikipedia.org/wiki/Google_LLC_v._Oracle_America,_Inc.) that copying API declarations is fair use.
-- Using an LLM to discover bugs, as long as you personally verify the bug.
-    - ℹ️ This also includes reviewers who use LLMs to discover flaws in unmerged code.
-    - ℹ️ See also "Comments \[...\] posted from a personal user account" under ❌ above.
-- Using an LLM as a "review bot" for PRs.
-    - ℹ️ Review bots that post without being approved by a maintainer will be banned.
-         This is a one-time approval; maintainers don't need to approve individual reviews.
-    - ℹ️ Review bots **must** have a separate GitHub account that clearly marks them as an LLM.
-      You **must not** post (or allow a tool to post) LLM reviews verbatim on your personal account unless clearly quoted with your own personal interpretation of the bot's analysis.
-    - ℹ️ Review bot accounts must be blockable by individual users via the standard GitHub user-blocking mechanism. (Note that some GitHub "app" accounts post comments that look like users but cannot be blocked.)
-    - ℹ️ LLM comments **must not** be blocking; reviewers must indicate which comments they want addressed.
-        - In other words, reviewers must explicitly endorse an LLM comment before blocking a PR. They are responsible for their own analysis of the LLM's comment and cannot treat it as a CI failure.
-    - ℹ️ This does not apply to private use of an LLM for reviews; see ✅ above.
+加えて、`Yellow-Dog-Man`の非公開リポジトリにも適用され、[社内チーム向けAIポリシー](GENERATIVE-AI.md)に詳しく定められた制限が加わります。
 
-## Appendix
-### Scope
+以下は本ポリシーの適用対象外であり、それぞれ自由に独自のポリシーを定められます。
+- `Yellow-Dog-Man`配下の各リポジトリのフォーク
+    - ただし、アップストリーム（本家リポジトリ）へPRや貢献を送信しない場合に限られます。
+    - アップストリームへのあらゆる貢献は、本ポリシーに従う必要があります。
+- Resoniteプロジェクトに関連するものの、公式の`Yellow-Dog-Man`アカウント配下ではない第三者ライブラリ、MOD、およびその他のリポジトリ
+- `Yellow-Dog-Man`が管理する依存関係フォークのアップストリーム側での変更
+    - 依存関係として利用している第三者プロジェクトのポリシーは、当社では管理できません。
+    - アップストリームから取り込まれる変更は、本ポリシーの対象外です（また、対象とすることもできません）。
+    - 当社のフォークに対して直接行われる貢献は、本ポリシーの対象です。
+- Resoniteプラットフォーム上に公開されるユーザーコンテンツ
+    - これには[別のポリシー](USER_CONTENT_AI_POLICY.md)が適用されます。
+- Resoniteの公式アセット
+    - これらについては[社内チーム向けAIポリシー](GENERATIVE-AI.md)が適用されます。
 
-This policy applies to all public repositories under the `Yellow-Dog-Man` organization (you can view full list here: https://github.com/Yellow-Dog-Man), both for official staff and any 3rd party contributors.
+### 背景と基本原則
+AIベースのツールをいつ、どのように、どこで使ってよいかについて、Resoniteコミュニティ内に合意はなく、おそらく今後も完全な合意がまとまることはないでしょう。
 
-Additionaly it applies to private `Yellow-Dog-Man` repositories with additional restrictions detailed in the [internal team AI policy](GENERATIVE-AI.md).
+立場や意見の違いはあるものの、私たちが共通して大切にしている価値観も多くあります。
 
-The following are not in scope and are free to set their own policies:
-- Forks of any `Yellow-Dog-Man` repositories
-    - This only applies as long as no PR's or contributions are pushed upstream
-    - Any upstream contributions must follow this policy
-- 3rd party libraries, mods and any other repositories related to the Resonite project, but not under the official `Yellow-Dog-Man` account
-- Upstream changes in `Yellow-Dog-Man` dependency forks
-    - We do not control policies of any 3rd party projects that we might be using as dependencies
-    - Any changes coming from upstream sources are not (and can not be) covered by this policy
-    - Direct contributions against our forks are covered by this policy
-- User content published on the Resonite platform
-    - This is covered by [separate policy](USER_CONTENT_AI_POLICY.md)
-- Official Resonite assets
-    - These are covered by [internal team AI policy](GENERATIVE-AI.md)
+- 共同で取り組むプロジェクトについて、深い専門知識を持つメンバーが集うコミュニティを築くこと。
+- すべての人が歓迎され、尊重されていると感じられる包摂的なコミュニティを築くこと。
 
-### Motivation and guiding principles
+また、共通認識としている事実も数多くあります。
 
-There is not a consensus within the Resonite community—and likely never will be—about when/how/where it is acceptable to use AI-based tools.
-Many members of the Resonite project and community find value in AI;
-many others feel that its negative impact on society and the climate are severe enough that no use is acceptable.
-Still others are working out their opinion.
+- LLMが生成したコードや文章を読んだりレビューしたりすることに不快感を覚える人が多いこと。
+- LLMが学習や発見の大きな助けになると感じている人が多いこと。
+- LLMは新しい技術であり、その活用方法、モデレーション方法、改善方法について、私たちは現在も学び続けていること。
 
-Despite these differences, there are many values we all share:
+これらの事実と価値観を踏まえ、本ポリシーは以下の目標を目指して設計されています。
 
-- Building a community of deep experts in our collective projects.
-- Building an inclusive community where all feel welcome and respected.
+- 当社が求める品質基準を維持できるよう、意図的に保守的なポリシーを構築すること。
+- Rust言語の指針である「より速くではなく、より良く（better, not faster）」に従い、LLMを用いた貢献を最高水準の品質を満たすもののみに限定すること。
+- 実効性があり、モデレーションしやすいポリシーにすること。
+- 一貫性があり、細部まで熟読していない人にとっても理解しやすく要約しやすいポリシーにすること。
+- LLMを使用しない選択をする貢献者も包摂できるよう、LLMの使用を貢献の必須条件にしないこと。
 
-And many facts we agree on:
+### モデレーション方針
+#### 警察役を務める必要はありません
+[不正の最適量はゼロではない（The optimal amount of fraud is not zero）](https://www.bitsaboutmoney.com/archive/optimal-amount-of-fraud/)という言葉があります。他者がLLMを使用したかどうかを取り締まる警察役になろうとしないでください。LLMが関与しているかどうかを積極的に探し出す義務はありません。
 
-- Many people find LLM-generated code and writing deeply unpleasant to read or review.
-- Many people find LLMs to be a significant aid to learning and discovery.
-- LLMs are a new technology, and we are still learning how to use, moderate, and improve them.
+文体は証拠にはなりません。英語を第二言語とする人、ニューロダイバージェント（神経多様性の特性を持つ人）、そして物事を詳しく説明しがちな人は、「LLMのような書き方だ」と誤って疑われやすいのです。
 
-With those facts and values in mind, the policy is designed with the following goals:
+誰かが明確にルールに違反している場合は、その人に本ポリシーを案内してください。それ以外の場合は、公開の場で責めるのではなく、[モデレーションチームへ報告する](https://moderation.resonite.com)ことを強く推奨します。モデレーションへの報告はペナルティを科すためのものではなく、モデレーションチームは違反事例だけでなく、違反にあたらない事例も把握したいと考えています。なお、従来どおり、モデレーションチームは独自の判断と裁量で対応します。
 
-- Build an intentionally conservative policy that lets us maintain desired standard of quality
-- Limit LLM contributions to the very highest standard of quality, following Rust language's guideline of "better, not faster"
-- Make the policy enforceable and easy to moderate.
-- Make the policy consistent and easy to understand and summarize, even for people who haven't read it in detail.
-- Avoid making LLMs a requirement to contribute, to be inclusive of contributors who choose not to use them
+#### 誠実であること
+一方で、LLMを使ったかどうかや、その使用範囲については誠実に申告することが求められます。行おうとしていることが本ポリシーのどこに該当するか迷う場合は、エンジニアリングチームに相談してください（GitHubでDiscussionやIssueを作成して確認できます）。使っていることを隠そうとしないでください。
 
-### Moderation policy
-#### It's not your job to play detective
-["The optimal amount of fraud is not zero"](https://www.bitsaboutmoney.com/archive/optimal-amount-of-fraud/).
-Don't try to be the police for whether someone has used an LLM.
-You are not required to "actively look" for whether an LLM was involved.
+LLMの使用状況について意図的に虚偽の申告をすることは認められず、モデレーション措置の対象になることがあります。
 
-Style is not evidence, and English-as-a-second-language speakers, neurodivergent people, and over-explainers are the most likely to be accused of writing like an LLM.
+#### ペナルティ（違反時の措置）
+🔨マークが付いた規定には、行動規範（Code of Conduct）と同じガイドラインが適用されます。違反した場合、初回は警告、繰り返した場合は利用停止（BAN）になることがあります。
+- 🔨 「誠実であること」セクションへの違反
 
-If it's clear someone's broken the rules, point them to this policy;
-otherwise, strongly prefer [reporting to mods](https://moderation.resonite.com) over public accusations.
-Reporting to moderation is not intended to be a penalty;
-the mod team is interested in seeing non-violations as well as violations.
-As always, the mod team is free to exercise their own judgement and discretion.
+その他の違反への対応は、レビュアーやモデレーターの裁量で判断します。軽微な違反については、ポリシーに沿うまではPRをレビューできないことと、具体的に何を直すべきかを明示して作成者に伝えることを推奨します。重大な違反や、メンテナーに過度な負担を一方的に強いる（搾取的な）PRについては、そのPRまたはIssueをクローズすることを推奨します。
 
-#### Be honest
-Conversely, you're expected to be honest about your use of LLMs and the extent of that use.
-If you are not sure where something you would like to do falls in this policy, please talk to the engineering team (either through office hours, creating a discussion/issue on GitHub seeking clarification).
-Don't try to hide it.
+LLMを使用したことを理由に貢献者へハラスメントをすることは**一切認められません**。すべての貢献者に敬意を持って接する必要があります。行動規範は、`Yellow-Dog-Man`リポジトリおよびその他の公式チャンネルでの*すべて*のやり取りに適用されます。
 
-Deliberately misrepresenting your use of LLMs is not welcome and may result in moderation action.
+### 責任の所在
+貢献内容の責任は作成者本人にあり、LLMに責任を転嫁することはできません。
+- ℹ️ これには、もともとLLMが作成したレビューコメントへの対応を他者に求める場合も含まれます。上述の⚠️にある「レビューボット」を参照してください。
 
-#### Penalties
-The policies marked with a 🔨 follow the same guidelines as the code of conduct:
-Violations will first result in a warning, and repeated violations may result in a ban.
-- 🔨 Violations of the "Be honest" section
+### 「もともとLLMが作成した」の意味
+本ポリシーでは、「もともとLLMが作成した」という表現を、「LLMが生成したテキスト（その後、人が編集したものを含む）」という意味で使っています。どれだけ編集しても、最初にLLMが生成したことは変わりません。最初にどう書かれたかで初期の文体が決まり、一度定まった文体を後から大きく変えるのはとても難しいためです。
 
-Other violations are left up to the discretion of reviewers and moderators.
-For minor violations we recommend telling the author that we can't review the PR until it complies with the policy, with pointers to exactly what they need to do.
-For major violations or extractive PRs, we recommend closing the PR or issue.
+同様の考え方の背景については、["What Colour are your bits?"](https://ansuz.sooke.bc.ca/entry/23)を参照してください。
 
-It is **not** ok to harass a contributor for using an LLM.
-All contributors must be treated with respect.
-The Code of Conduct applies to *all* conversations in the `Yellow-Dog-Man` repositories and other official channels.
+本ポリシーでは、チャットインターフェースからのLLM出力と、エディタの自動補完による出力を区別しません。多くの場合、自動補完による出力は「軽微」（上述の⚠️を参照）に該当しますが、いずれにせよ本ポリシーで特別扱いすることはありません。
 
-### Responsibility
+### 改定および廃止の条件
+本ポリシーは不変のものではなく、LLMを扱う経験が積み重なるにつれて随時見直し、改善していくことができます。
 
-Your contributions are your responsibility; you cannot place any blame on an LLM.
-- ℹ️ This includes when asking people to address review comments originally created by an LLM. See "review bots" under ⚠️ above.
+誤字脱字の修正といった軽微な変更は、通常のPR承認のみで対応できます。新しいルールの追加や既存ルールの撤廃といった大きな変更には、Yellow Dog Man Studios s.r.o.のスタッフによる承認が必要です。
 
-### The meaning of "originally created by an LLM"
+本ポリシーの廃止は、エンジニアリングリードと協議して承認を得たうえで、Yellow Dog Man Studios s.r.o.のスタッフが決定した場合にのみ行えます。
 
-This document uses the phrase "originally created by an LLM" to mean "text that was generated by an LLM (and then possibly edited by a human)".
-No amount of editing can change how it was originally created;
-the origin sets the initial style, and that style is very hard to change once it's set.
+---
 
-For more background about analogous reasoning, see ["What Colour are your bits?"](https://ansuz.sooke.bc.ca/entry/23).
-
-This policy makes no distinction between LLM output that comes from a chat interface and output that comes from editor auto-completion.
-In most cases the output is "trivial" (see above under ⚠️), but regardless, it is not treated specially by this policy.
-
-### Conditions for modification or dissolution
-This policy is not set in stone, and we can evolve it as we gain more experience working with LLMs.
-
-Minor changes, such as typo fixes, only require a normal PR approval.
-Major changes, such as adding a new rule or canceling an existing rule, require approval from the Yellow Dog Man Studios s.r.o. staff.
-
-This policy can be dissolved only by a decision from Yellow Dog Man Studios s.r.o. staff that has been discussed and approved by an engineering lead.
+Translation: Decoy
+Tools used:
+- 英辞郎 on the WEB by ALC Press Inc. (https://eow.alc.co.jp/)
+- Google Translate Classic (https://translate.google.com)
+- Rustポリシーの通訳：(https://gihyo.jp/article/2026/08/rust-lang-rust-llm-policy)
