@@ -81,7 +81,7 @@ Any content that features any assets or data produced or modified with the use o
 - Video
 - Code (ProtoFlux or other)
 - Objects / Worlds
-- Content that interfaces with generative AI systems
+- Content that directly and intentionally interfaces with generative AI systems
 - Other binary data
 
 ### What is an use of generative AI tool?
