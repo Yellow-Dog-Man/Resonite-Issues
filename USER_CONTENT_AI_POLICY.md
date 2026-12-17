@@ -92,7 +92,7 @@ Any content that features any assets or data produced or modified with the use o
 
 In short, if generative AI functionality has been used to generate, modify, or provide assets, sketches, concepts, or other materials that were directly incorporated into or used as a basis for any aspect of the published content, and you are aware of it, we require the content to be tagged.
 
-Using pre-existing tools that have been made or modified with generative AI is **NOT** considered use of generative AI as long as you don't use any generative AI functionality.
+Using pre-existing tools (tools and scripts that have not been produced specifically to generate the content in question) that have been made or modified with generative AI is **NOT** considered use of generative AI as long as you don't use any generative AI functionality.
 
 We strongly encourage to use granular tagging based on your use, as it will allow for more fine-grained filtering for other users and better communicate the use. However a simple presence of `AI_GeneratedContent` is sufficient to comply with this policy.
 
