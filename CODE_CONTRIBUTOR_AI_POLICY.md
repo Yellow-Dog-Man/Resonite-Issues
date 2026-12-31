@@ -1,35 +1,35 @@
 # Code Contributor LLM Usage Policy
-This is a moderation policy for how LLMs are used in all `Yellow-Dog-Man` public repositories. This policy applies to both official Yellow Dog Man Studio s.r.o. contributors and staff members, as well as any 3rd party community contributors.
+This is a moderation policy for how LLMs are used in all `Yellow-Dog-Man` public repositories. This policy applies to both official Yellow Dog Man Studios s.r.o. contributors and staff members, as well as any 3rd-party community contributors.
 
-The policy also applies to `Yellow-Dog-Man` private repositories with additional restrictions covered by [internal team AI policy](GENERATIVE-AI.md).
+The policy also applies to `Yellow-Dog-Man` private repositories, with the additional restrictions covered by the [internal team AI policy](GENERATIVE-AI.md).
 
 This policy does **NOT** apply to any content published on the Resonite platform itself, which is covered by a [separate policy](USER_CONTENT_AI_POLICY.md).
 
-For additional information about the policy itself, including exact scope, see [the appendix](#appendix).
+For additional information about the policy itself, including its exact scope, see [the appendix](#appendix).
 
-This policy has been adapted from the [Rust language LLM policy](https://forge.rust-lang.org/policies/llm-usage.html), available under MIT license and is under the same license.
+This policy has been adapted from the [Rust language LLM policy](https://forge.rust-lang.org/policies/llm-usage.html), available under the MIT license, and is under the same license.
 
-### Why we chose to adopt Rust policy as basis
-At the time of adoption, we are a small team and navigating this space if both difficult and time consuming. With the increase of open source components of Resonite and the number of community contributors with different stances on use of AI, we require a clear and comprehensive policy to address use of LLMs by some contributors.
+### Why we chose to adopt the Rust policy as a basis
+At the time of adoption, we are a small team and navigating this space is both difficult and time-consuming. With the increase in open-source components of Resonite and the number of community contributors with different stances on the use of AI, we require a clear and comprehensive policy to address the use of LLMs by some contributors.
 
-The Rust language policy is comprehensive, well written, tested by a large community of developers and has sufficient level of caution that we want for our open source components, while not requiring significant amount of time investment from our end to enforce this policy.
+The Rust language policy is comprehensive, well written, tested by a large community of developers and has the level of caution that we want for our open-source components, while not requiring a significant time investment from our end to enforce this policy.
 
-It also ensures that we do not introduce any substantial AI generated code (apart from trivial auto-completion) into the Resonite project.
+It also ensures that we do not introduce any substantial AI-generated code (apart from trivial auto-completion) into the Resonite project.
 
-### Changes from original Rust policy
+### Changes from the original Rust policy
 Below are the major changes made to this policy for our usage:
 
 - Changed wording to cover `Yellow-Dog-Man` public repositories
-- Removed/changed Rust specific references
+- Removed/changed Rust-specific references
 - Removed sections relating to other Rust policies
-- Removed Experimentation section
-     - We do not have bandwidth to review and evaluate experimental PR's produced by LLMs, we leave this to the Rust language repository
-     - It is also unecessary for our use, as experimentation does not require creation of PRs against our repositories
-     - If you wish to experiment, please do so on your personal forks. Any PR's against this organization must follow this policy
+- Removed the Experimentation section
+     - We do not have the bandwidth to review and evaluate experimental PRs produced by LLMs. We leave this to the Rust language repository
+     - It is also unnecessary for our use, as experimentation does not require the creation of PRs against our repositories
+     - If you wish to experiment, please do so on your personal forks. Any PRs against this organization must follow this policy
 
 ## Overview
 
-Using LLMs while working on any repositories under the `Yellow-Dog-Man` organization is conditionally allowed, when done with care.
+Using LLMs while working on any repositories under the `Yellow-Dog-Man` organization is conditionally allowed when done with care.
 LLMs are not a substitute for thought,
 and we do not allow them to be used in ways that risk losing our shared social and technical understanding of the project,
 nor in ways that hurt our goals of creating a strong community.
@@ -60,7 +60,7 @@ This document only contains our moderation policy.
 ### Summary
 - ✅ Allowed: Private use.
 - ❌ Banned: LLM-created comments, docs, or diagnostics. Replacing human judgement with LLM judgement. Requiring people to use an LLM to contribute.
-- ⚠️ Conditionally allowed: Trivial changes, machine translation, LLM reviews and review bots
+- ⚠️ Conditionally allowed: Trivial changes, machine translation, LLM reviews and review bots.
 - 🔨 Carries a moderation penalty: Lying.
 
 ### Non-exhaustive policy
@@ -79,7 +79,7 @@ The following are allowed.
       - ℹ️ This does not allow reposting the summary publicly. This only includes your own personal use.
   - Asking an LLM to privately review your code or prose.
       - ℹ️ This does not apply to public comments by the LLM. See "review bots" under ⚠️ below.
-  - Writing dev-tools for your own personal use using an LLM.
+  - Writing dev tools for your own personal use using an LLM.
   - Using an LLM to generate possible solutions to an issue, learning from them, and then writing something from scratch in your own style.
 
 ### ❌ Banned
@@ -89,7 +89,7 @@ The following are banned.
     - ℹ️ This also applies to voice/video content originally created or scripted by an LLM.
     - ℹ️ This does not apply if the LLM content is clearly quoted and marked; you can post that.
          However, the content of the comment must stand on its own even without the LLM content; it's not a substitute for your own words.
-    - ℹ️ See also "machine-translation" in ⚠️ below.
+    - ℹ️ See also "machine translation" in ⚠️ below.
     - ℹ️ See also "Scope" in the appendix below.
 - Documentation that is originally created by an LLM.
     - ℹ️ This includes non-trivial source comments, such as doc-comments, safety comments, or multiple paragraphs of non-doc-comments.
@@ -114,15 +114,15 @@ since you haven't yet established trust with your reviewers.
 
 All uses under "⚠️ Allowed with caveats" **must** disclose that an LLM was used.
 
-- Using machine-translation (e.g. Google Translate) from your native language without posting your original message is allowed but discouraged.
-  Doing so can introduce new miscommunications that weren't there originally, and prevents someone who speaks the language from providing a better translation.
-    - ℹ️ Posting both your original message and the translated version is always ok, but you must still disclose that machine-translation was used.
+- Using machine translation (e.g., Google Translate) from your native language without posting your original message is allowed but discouraged.
+  Doing so can introduce new miscommunications that weren't there originally and prevents someone who speaks the language from providing a better translation.
+    - ℹ️ Posting both your original message and the translated version is always okay, but you must still disclose that machine translation was used.
 - "Trivial" code or prose changes.
     - ℹ️ Changes are trivial if there is no other way to write them, or the other ways to write them are nearly identical. For example, the following are all trivial:
         - Typo fixes
         - Markdown links
         - Changing a word to a synonym
-        - Type signatures for a interface implementation
+        - Type signatures for an interface implementation
     - For more background about concepts that inspired this policy, see
       [threshold of originality](https://fsfe.org/news/2025/news-20250515-01.en.html)
       and [the Google v Oracle ruling](https://en.wikipedia.org/wiki/Google_LLC_v._Oracle_America,_Inc.) that copying API declarations is fair use.
@@ -142,29 +142,29 @@ All uses under "⚠️ Allowed with caveats" **must** disclose that an LLM was u
 ## Appendix
 ### Scope
 
-This policy applies to all public repositories under the `Yellow-Dog-Man` organization (you can view full list here: https://github.com/Yellow-Dog-Man), both for official staff and any 3rd party contributors.
+This policy applies to all public repositories under the `Yellow-Dog-Man` organization (you can view the full list here: https://github.com/Yellow-Dog-Man), both for official staff and any 3rd-party contributors.
 
-Additionaly it applies to private `Yellow-Dog-Man` repositories with additional restrictions detailed in the [internal team AI policy](GENERATIVE-AI.md).
+Additionally, it applies to private `Yellow-Dog-Man` repositories, with the additional restrictions detailed in the [internal team AI policy](GENERATIVE-AI.md).
 
 The following are not in scope and are free to set their own policies:
 - Forks of any `Yellow-Dog-Man` repositories
-    - This only applies as long as no PR's or contributions are pushed upstream
+    - This only applies as long as no PRs or contributions are pushed upstream
     - Any upstream contributions must follow this policy
-- 3rd party libraries, mods and any other repositories related to the Resonite project, but not under the official `Yellow-Dog-Man` account
+- 3rd-party libraries, mods and any other repositories related to the Resonite project, but not under the official `Yellow-Dog-Man` account
 - Upstream changes in `Yellow-Dog-Man` dependency forks
-    - We do not control policies of any 3rd party projects that we might be using as dependencies
-    - Any changes coming from upstream sources are not (and can not be) covered by this policy
+    - We do not control the policies of any 3rd-party projects that we might be using as dependencies
+    - Any changes coming from upstream sources are not (and cannot be) covered by this policy
     - Direct contributions against our forks are covered by this policy
 - User content published on the Resonite platform
-    - This is covered by [separate policy](USER_CONTENT_AI_POLICY.md)
+    - This is covered by a [separate policy](USER_CONTENT_AI_POLICY.md)
 - Official Resonite assets
-    - These are covered by [internal team AI policy](GENERATIVE-AI.md)
+    - These are covered by the [internal team AI policy](GENERATIVE-AI.md)
 
 ### Motivation and guiding principles
 
-There is not a consensus within the Resonite community—and likely never will be—about when/how/where it is acceptable to use AI-based tools.
+There is not a consensus within the Resonite community (and likely never will be) about when/how/where it is acceptable to use AI-based tools.
 Many members of the Resonite project and community find value in AI;
-many others feel that its negative impact on society and the climate are severe enough that no use is acceptable.
+many others feel that its negative impact on society and the climate is severe enough that no use is acceptable.
 Still others are working out their opinion.
 
 Despite these differences, there are many values we all share:
@@ -180,11 +180,11 @@ And many facts we agree on:
 
 With those facts and values in mind, the policy is designed with the following goals:
 
-- Build an intentionally conservative policy that lets us maintain desired standard of quality
-- Limit LLM contributions to the very highest standard of quality, following Rust language's guideline of "better, not faster"
+- Build an intentionally conservative policy that lets us maintain our desired standard of quality.
+- Limit LLM contributions to the very highest standard of quality, following the Rust language's guideline of "better, not faster".
 - Make the policy enforceable and easy to moderate.
 - Make the policy consistent and easy to understand and summarize, even for people who haven't read it in detail.
-- Avoid making LLMs a requirement to contribute, to be inclusive of contributors who choose not to use them
+- Avoid making LLMs a requirement to contribute, to be inclusive of contributors who choose not to use them.
 
 ### Moderation policy
 #### It's not your job to play detective
@@ -202,28 +202,28 @@ As always, the mod team is free to exercise their own judgement and discretion.
 
 #### Be honest
 Conversely, you're expected to be honest about your use of LLMs and the extent of that use.
-If you are not sure where something you would like to do falls in this policy, please talk to the engineering team (either through office hours, creating a discussion/issue on GitHub seeking clarification).
+If you are not sure where something you would like to do falls in this policy, please talk to the engineering team (either through office hours or by creating a discussion/issue on GitHub seeking clarification).
 Don't try to hide it.
 
 Deliberately misrepresenting your use of LLMs is not welcome and may result in moderation action.
 
 #### Penalties
-The policies marked with a 🔨 follow the same guidelines as the code of conduct:
+The policies marked with a 🔨 follow the same guidelines as the Code of Conduct:
 Violations will first result in a warning, and repeated violations may result in a ban.
 - 🔨 Violations of the "Be honest" section
 
 Other violations are left up to the discretion of reviewers and moderators.
-For minor violations we recommend telling the author that we can't review the PR until it complies with the policy, with pointers to exactly what they need to do.
+For minor violations, we recommend telling the author that we can't review the PR until it complies with the policy, with pointers to exactly what they need to do.
 For major violations or extractive PRs, we recommend closing the PR or issue.
 
-It is **not** ok to harass a contributor for using an LLM.
+It is **not** okay to harass a contributor for using an LLM.
 All contributors must be treated with respect.
 The Code of Conduct applies to *all* conversations in the `Yellow-Dog-Man` repositories and other official channels.
 
 ### Responsibility
 
 Your contributions are your responsibility; you cannot place any blame on an LLM.
-- ℹ️ This includes when asking people to address review comments originally created by an LLM. See "review bots" under ⚠️ above.
+- ℹ️ This includes asking people to address review comments originally created by an LLM. See "review bots" under ⚠️ above.
 
 ### The meaning of "originally created by an LLM"
 
