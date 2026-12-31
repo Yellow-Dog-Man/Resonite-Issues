@@ -99,7 +99,7 @@ We strongly encourage to use granular tagging based on your use, as it will allo
 When using fine grained tagging, the categories must remain accurate to the actual use.
 
 # Human made tag
-Content creators who can guarantee that their content has been produced or sourced without use of generative AI can optionally mark it with `<INSERT_COMPONENT_NAME_HERE>` to indicate this status.
+Content creators who can guarantee that their content has been produced or sourced without use of generative AI can optionally mark it with `HumanMadeContent` to indicate this status.
 
 This tagging is optional, but subject to the same policy. It can be applied if and only if all following conditions apply:
 - The content would not be required to have AI tag based on any rules above
@@ -203,4 +203,4 @@ We may send the user a warning, detailing this behavior.
 
 If user continues this behavior despite the warning, we may temporarily restrict ability to publish content in public world list (and upcoming Workshop) for 30 days, escalating with further incidents.
 
-Appeals can be made at moderation.resonite.com
+Appeals can be made at [moderation.resonite.com](https://moderation.resonite.com)
